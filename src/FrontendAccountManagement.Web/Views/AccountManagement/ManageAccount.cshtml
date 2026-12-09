@@ -38,6 +38,11 @@
                     @await Html.PartialAsync("Partials/_ErrorBanner", Localizer["UserAlreadyInvited", Model.InvitedUserEmail])
                 }
 
+                @if (Model != null && Model.InviteStatus == EndpointResponseStatus.Fail)
+                {
+                    @await Html.PartialAsync("Partials/_ErrorBanner", Localizer["InviteFailed", Model.InvitedUserEmail])
+                }
+
                 @if (Model != null && Model.UserRemovedStatus == EndpointResponseStatus.Success)
                 {
                     @await Html.PartialAsync("Partials/_SuccessBanner", Localizer["UserRemoved", Model.RemovedUsersName])
