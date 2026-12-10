@@ -216,7 +216,12 @@ public class AccountManagementTests : AccountManagementTestBase
         SetupUserData(string.Empty);
 
         AddUserJourneyModel userDetails = new() { Email = "an.other@test.com", UserRole = "Test" };
-        AccountManagementSession addUserAccount = new() { AddUserStatus = 0, AddUserJourney = userDetails };
+        AccountManagementSession addUserAccount = new()
+        {
+            AddUserStatus = EndpointResponseStatus.Fail,
+            AddUserJourney = userDetails,
+            InviteeEmailAddress = userDetails.Email
+        };
         SessionManagerMock.Setup(sm => sm.GetSessionAsync(It.IsAny<ISession>()))
            .Returns(Task.FromResult(new JourneySession { AccountManagementSession = addUserAccount }));
         // Act
@@ -225,6 +230,13 @@ public class AccountManagementTests : AccountManagementTestBase
         // Assert
         result.Should().BeOfType<ViewResult>();
         result.ViewName.Should().Be(ViewName);
+
+        var model = result.Model.Should().BeOfType<ManageAccountViewModel>().Subject;
+        model.InviteStatus.Should().Be(EndpointResponseStatus.Fail);
+        model.InvitedUserEmail.Should().Be(userDetails.Email);
+
+        addUserAccount.AddUserStatus.Should().BeNull();
+        addUserAccount.InviteeEmailAddress.Should().BeNull();
         SessionManagerMock.Verify(x => x.SaveSessionAsync(It.IsAny<ISession>(), It.IsAny<JourneySession>()), Times.Once);
     }
 

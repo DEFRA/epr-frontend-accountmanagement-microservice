@@ -130,7 +130,10 @@
     <value>You sent an invitation to {0}</value>
   </data>
   <data name="UserAlreadyInvited" xml:space="preserve">
-    <value>Someone on your team has already sent an invitation to {0}</value>
+    <value>The email address {0} already exists. Use a different email address</value>
+  </data>
+  <data name="InviteFailed" xml:space="preserve">
+    <value>We could not send an invitation to {0}. Try again, or contact the service desk if the problem continues</value>
   </data>
   <data name="UserRemoved" xml:space="preserve">
     <value>You removed {0} from your team</value>
